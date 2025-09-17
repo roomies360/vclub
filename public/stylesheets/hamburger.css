@@ -1,0 +1,37 @@
+#hamburger {
+    position: fixed;
+    top:93px;
+    right:0;
+    display: block;
+    background: #fff;
+    width: 100%;
+    height: calc(100vh - 93px);
+    z-index:100;
+}
+a{
+    text-decoration: none;
+    color:#313030;
+}
+.bar{
+    width:100%;
+    display:flex;
+    justify-content: center;
+    padding:30px 0;
+    border-bottom:1px solid #d2d2d2;
+    transition: all 0.2s ease-in-out;
+}
+.bar:hover{
+    background: #efefef;
+    transform: scale(1.1);
+    font-weight: 500;
+}
+
+@media (min-width: 1024px) {
+    #hamburger {
+        width:60vh;
+        border-left: 1px solid #d2d2d2;
+    }
+}
+.hidden{
+    left:100%;
+}

@@ -1,0 +1,163 @@
+
+.title-section p {
+  text-align: center;
+  font-size: 3.5rem;
+  margin-top: 2rem;
+  margin-bottom: 0;
+  line-height: 4rem;
+}
+
+.title-section span {
+  display: block;
+  font-size: 5rem;
+  font-weight: bold;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.filter-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1.9rem 0 2rem 0;
+}
+
+.filter-buttons button {
+  padding: 0.6rem 1.5rem;
+  border: none;
+  font-size: 1.3rem;
+  border-radius: 25rem;
+  background: #2b2b2b;
+  color: #fff;
+  cursor: pointer;
+}
+
+.filter-buttons button:hover {
+  color: #007bff;
+}
+
+.filter-buttons button.active {
+  background-color: #007bff;
+  color: white;
+}
+
+.card-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  padding: 0 4rem 4rem;
+  margin-top: 40px;
+}
+
+.member-card {
+  background: #ffffff;
+  /* white background */
+  border: 1px solid #e0e0e0;
+  /* light border */
+  border-radius: 0.8rem;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  min-width: 200px;
+  width: 100%;
+  max-width: 400px;
+
+  /* Soft white shadow */
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.05),
+    0 4px 8px rgba(0, 0, 0, 0.08);
+
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.member-card:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    0 6px 12px rgba(0, 0, 0, 0.1),
+    0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+
+.member-card img {
+  width: 7rem;
+  height: 7rem;
+  border-radius: 50%;
+}
+
+
+.member-card .role {
+  color: #0026ff;
+  font-weight: 500;
+}
+
+.member-card .icons a {
+  color: #333;
+  margin: 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+.member-card .icons a:hover {
+  color: #007bff;
+}
+
+@media (max-width: 768px) {
+  .title-section p {
+    font-size: 2.5rem;
+    line-height: 3rem;
+  }
+
+  .title-section span {
+    font-size: 3.5rem;
+  }
+
+  .filter-buttons button {
+    font-size: 1rem;
+    padding: 0.5rem 1.2rem;
+  }
+
+  .card-container {
+    padding: 0;
+    gap: 1.5rem;
+  }
+
+  .member-card {
+    width: 90%;
+  }
+
+  .member-card img {
+    width: 6rem;
+    height: 6rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .title-section p {
+    font-size: 2.5rem;
+    line-height: 2.5rem;
+  }
+
+  .title-section span {
+    font-size: 3rem;
+  }
+
+  .filter-buttons {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .filter-buttons button {
+    width: 50%;
+    font-size: 1rem;
+  }
+
+  .card-container {
+    padding: 0 1rem 2rem;
+    gap: 1rem;
+  }
+
+  .member-card {
+    width: 95%;
+    max-width: 280px;
+  }
+}

@@ -1,0 +1,44 @@
+  <title>Contact</title>
+  <link rel="stylesheet" href="/stylesheets/contact.css" />
+  <% layout("/layouts/boilerplate") %>
+  <section class="contact-section">
+    <form class="contact-form" novalidate id="contact-form">
+      <h2 class="form-title">Contact us</h2>
+
+      <div class="form-group">
+        <label for="name">Name</label>
+        <input id="name" type="text" placeholder="Your name" required />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="Your email" required />
+      </div>
+
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="Message..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <button type="button" id="submit-btn">Send</button>
+      </div>
+    </form>
+    <div class="map-container">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1640.2717329500215!2d72.86966227736877!3d19.02145363277108!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7cfdb3592ae71%3A0x24a513f82882be61!2sVidyalankar%20Institute%20of%20Technology!5e0!3m2!1sen!2sin!4v1748634027977!5m2!1sen!2sin"
+        width="100%"
+        height="100%"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+
+  </section>
+  <script src="/javascripts/contact.js"></script>
+
+
+

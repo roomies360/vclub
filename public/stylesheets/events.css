@@ -1,0 +1,244 @@
+* {
+    padding: 0;
+    margin: 0;
+    font-family: "Outfit", sans-serif;
+}
+
+.container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    height:200vh;
+    background-color: #000000;
+    overflow-x: hidden
+}
+
+
+.container .textss {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 5;
+    gap: 130px;
+    padding-bottom: 10px;
+}
+
+.container .three {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 80px;
+}
+
+.container .event {
+    font-weight: 900;
+    font-size: 3rem;
+    font-family: "Outfit", sans-serif;
+    letter-spacing: 0.2em;
+}
+
+.container .event-name:hover {
+    transform: scale(1.05);
+    transition: transform 0.15s ease;
+    cursor: pointer;
+}
+
+.container p {
+    text-align: center;
+    font-size: 2.2em;
+    color: white;
+    font-family: "Outfit", sans-serif;
+    line-height: 1em;
+}
+
+.container .number {
+    font-size: 40px;
+    line-height: 50px;
+    font-weight: 550;
+}
+
+.container .popup {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+    color: white;
+    border-radius: 0.5em;
+    max-width: 25em;
+    min-width: 15em;
+    text-align: center;
+    z-index: 100;
+    transition: transform 0.3s ease-out;
+    transform: translate(-50%, -50%) scale(1.5);
+   
+}
+
+.container .popup-content {
+    transform: scale(0);
+    transform-origin: center center;
+    transition: transform 0.3s ease-out;
+}
+
+.container .popup-event-heading {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items: center;
+    color: #000;
+}
+
+.container .popup-event-heading span {
+    font-size: 22px;
+    font-weight: 700;
+    padding-top: 70px;
+}
+
+.container .popup-event-heading p {
+    font-family: serif;
+    color: #000;
+    font-weight: 400;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.container .popup-event-heading .info {
+    padding-top: 20px;
+    width: 70%;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: start;
+    font-size: 9px;
+}
+
+.container .popup-event-heading .date-venue {
+    flex: 45;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-right: 15px;
+    margin-left: 10px;
+}
+
+.container .popup-event-heading .high {
+    text-align: left;
+    flex: 55;
+}
+
+.container .popup-event-heading .call {
+    padding-top: 10px;
+    font-weight: 500;
+    font-size: 9px;
+    color: #000000;
+}
+
+.container .popup-event-heading .call a {
+    color: #000;
+}
+
+.container .popup-event-heading .org {
+    font-size: 9px;
+    display: flex;
+    padding-top: 20px;
+    gap: 80px;
+    font-weight: 500;
+    flex-direction: row;
+    justify-content: start;
+    align-items: center;
+}
+
+.container .blur {
+    z-index: 3;
+    width: 1900px;
+    height: 100%;
+    position: absolute;
+    box-shadow: inset 0 0 160px 190px rgb(0, 0, 0);
+}
+
+.container .mobile {
+    display: none;
+}
+
+@media (max-width: 786px) {
+    .container .mobile {
+        display: block;
+        padding-top: 60px;
+    }
+   
+    .container .desktop {
+        display: none;
+    }
+
+    .container .blur {
+        width: 1000px;
+    }
+
+    .container .textss {
+        top: 0;
+        transform: translate(-50%, 0);
+    }
+
+    .container .event {
+        position: absolute;
+        top: 210px;
+        color: white;
+        text-shadow:
+            0px 0px 10px black;
+
+    }
+
+    .container .event-name {
+        position: absolute;
+        top: 680px;
+        font-weight: 600;
+        text-shadow: 0px 0px 10px black;
+        letter-spacing: 3px;
+    }
+
+    .container .event-2 {
+        top: 1200px;
+    }
+
+    .container .event-3 {
+        top: 1700px;
+    }
+
+    .container .event-4 {
+        top: 2200px;
+    }
+
+    
+
+    .container .popup-1{
+        top: 760px;
+        transform: translate(-50%,-50%);
+    }
+    .container .popup-2{
+        top: 1280px;
+        transform: translate(-50%,-50%);
+    }
+    .container .popup-3{
+        top: 1780px;
+        transform: translate(-50%,-50%);
+    }
+    .container .popup-4{
+        top: 2280px;
+        transform: translate(-50%,-50%);
+    }
+
+}

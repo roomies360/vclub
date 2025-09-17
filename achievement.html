@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Achievements</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #111;
+      color: #fff;
+    }
+
+    /* NAVBAR */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: #1a1a1a;
+      border-bottom: 1px solid #222;
+    }
+    nav .logo { font-size: 1.5rem; font-weight: bold; }
+    nav ul {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      margin: 0; padding: 0;
+    }
+    nav ul li {
+      cursor: pointer;
+      transition: color .2s;
+    }
+    nav ul li:hover { color: #0af; }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 1.5rem 1rem 0.5rem;
+    }
+    .hero h1 {
+      display: inline-block;
+      padding: .75rem 1.5rem;
+      background: #222;
+      border-radius: 8px;
+      font-size: 2.5rem;
+      letter-spacing: 2px;
+    }
+    .hero p {
+      margin-top: .5rem;
+      font-style: italic;
+      color: #ccc;
+    }
+
+    /* GALLERY GRID */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(6,1fr);
+      grid-template-rows: repeat(4, 180px);
+      grid-template-areas:
+        "b1 b1 b1 b1 b2 b3"
+        "b4 b4 b4 b5 b6 b3"
+        "b7 b7 b8 b5 b6 b9"
+        "b7 b7 b8 b10 b10 b9";
+      gap: 8px;
+      padding: 1rem 2rem 2rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      background: #222;
+      border: 2px solid #333;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .gallery-item:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 12px #000;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ASSIGN AREAS */
+    .box1  { grid-area: b1; }
+    .box2  { grid-area: b2; }
+    .box3  { grid-area: b3; }
+    .box4  { grid-area: b4; }
+    .box5  { grid-area: b5; }
+    .box6  { grid-area: b6; }
+    .box7  { grid-area: b7; }
+    .box8  { grid-area: b8; }
+    .box9  { grid-area: b9; }
+    .box10 { grid-area: b10; }
+
+    /* MODAL */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+    .modal img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 8px;
+      box-shadow: 0 0 20px #000;
+    }
+    .modal.active { display: flex; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .gallery {
+        grid-template-columns: repeat(2,1fr);
+        grid-template-rows: repeat(10, 200px);
+        grid-template-areas:
+          "b1 b1"
+          "b2 b3"
+          "b4 b4"
+          "b5 b6"
+          "b7 b7"
+          "b8 b9"
+          "b10 b10"
+          "b4 b4"
+          "b5 b6"
+          "b7 b7";
+      }
+      /* reset any specific spans */
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">🜁</div>
+    <ul>
+      <li>Home</li>
+      <li>Achievements</li>
+      <li>Teams</li>
+      <li>Contact</li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <h1>ACHIEVEMENTS</h1>
+    <p>"The best way to predict the future is to invent it." — Alan Kay</p>
+  </section>
+
+  <section class="gallery">
+    <div class="gallery-item box1">
+      <img src="https://via.placeholder.com/800x180" alt="1">
+    </div>
+    <div class="gallery-item box2">
+      <img src="https://via.placeholder.com/200x180" alt="2">
+    </div>
+    <div class="gallery-item box3">
+      <img src="https://via.placeholder.com/200x360" alt="3">
+    </div>
+    <div class="gallery-item box4">
+      <img src="https://via.placeholder.com/600x180" alt="4">
+    </div>
+    <div class="gallery-item box5">
+      <img src="https://via.placeholder.com/400x360" alt="5">
+    </div>
+    <div class="gallery-item box6">
+      <img src="https://via.placeholder.com/200x180" alt="6">
+    </div>
+    <div class="gallery-item box7">
+      <img src="https://via.placeholder.com/200x360" alt="7">
+    </div>
+    <div class="gallery-item box8">
+      <img src="https://via.placeholder.com/400x180" alt="8">
+    </div>
+    <div class="gallery-item box9">
+      <img src="https://via.placeholder.com/200x180" alt="9">
+    </div>
+    <div class="gallery-item box10">
+      <img src="https://via.placeholder.com/400x180" alt="10">
+    </div>
+  </section>
+
+  <!-- MODAL -->
+  <div class="modal" id="modal">
+    <img id="modalImg" src="" alt="Enlarged">
+  </div>
+
+  <script>
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modalImg');
+
+    document.querySelectorAll('.gallery-item img').forEach(img => {
+      img.addEventListener('click', () => {
+        modalImg.src = img.src;
+        modal.classList.add('active');
+      });
+    });
+
+    modal.addEventListener('click', () => {
+      modal.classList.remove('active');
+    });
+  </script>
+</body>
+</html>

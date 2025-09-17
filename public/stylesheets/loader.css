@@ -1,0 +1,42 @@
+.loader{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width:100vw;
+    height:100vh;
+    background-color:#fff;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.loader img{
+    width:100px;
+    animation: fallRotate 4s ease-in-out infinite forwards;
+    animation-delay: 3s;
+    transform-origin: bottom center;
+}
+
+
+@keyframes fallRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(0deg); /* Wait */
+  }
+  40% {
+    transform: rotate(45deg); /* Fall */
+  }
+  70% {
+    transform: rotate(360deg); /* Rotate */
+  }
+  100% {
+    transform: rotate(0deg); /* Return */
+  }
+}
+
+.hide-loader{
+    display:none;
+}
